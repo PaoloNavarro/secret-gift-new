@@ -1,0 +1,18 @@
+{
+  "name": "Amigo Secreto $1 · Regalo de Broma",
+  "short_name": "Amigo $1",
+  "description": "Sorteo de amigos secretos con presupuesto de $1 (regalo de broma), código de recuperación y verificación ciega.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

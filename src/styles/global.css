@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background-color: #faf7f2;
+    color: #1c1917;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "cv05" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  button,
+  a,
+  input {
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.sg-canvas {
+  background-color: #faf7f2;
+}
+
+.pressable {
+  transition:
+    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.pressable:active {
+  transform: scale(0.975);
+}
+
+@keyframes modalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sheetRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.modal-backdrop {
+  animation: modalFade 0.16s ease-out backwards;
+}
+
+.modal-sheet {
+  animation: sheetRise 0.24s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes revealPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal-enter {
+  animation: revealPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes splashPulse {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+.splash-bar {
+  animation: splashPulse 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop,
+  .modal-sheet,
+  .reveal-enter,
+  .splash-bar {
+    animation: none !important;
+  }
+}

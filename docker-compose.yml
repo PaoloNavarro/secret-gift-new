@@ -1,0 +1,21 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: secret-gift-dev
+    ports:
+      - "4328:4328"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - secret_gift_node_modules:/app/node_modules
+    environment:
+      - HOST=0.0.0.0
+      - PORT=4328
+      - CHOKIDAR_USEPOLLING=false
+    restart: unless-stopped
+
+volumes:
+  secret_gift_node_modules:

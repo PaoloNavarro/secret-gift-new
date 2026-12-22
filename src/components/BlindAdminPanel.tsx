@@ -148,13 +148,13 @@ export const BlindAdminPanel: React.FC<BlindAdminPanelProps> = ({
   const handleCopyInvite = async () => {
     const url = typeof window !== 'undefined' ? window.location.origin : '';
     const msg = [
-      '🎁 *¡Ya está listo el Sorteo de Amigo Secreto!*',
-      '😂 Tema: *Regalo de BROMA*',
+      '🎄🎁 *¡Ya está listo el Sorteo Navideño de Amigo Secreto!*',
+      '😂 Temática: *Regalo de BROMA*',
       '💵 Presupuesto: *$1.00 dólar*',
       '',
       `👉 Entrá aquí desde tu cel: ${url}`,
-      '1️⃣ Tocá TU nombre (si te equivocás te hace esperar 5 segundos).',
-      '2️⃣ Tomá captura de pantalla cuando te salga.',
+      '1️⃣ Tocá TU nombre (si te equivocás te bloquea 5 segundos 🎅).',
+      '2️⃣ ¡Abrí tu regalo y tomá captura de pantalla!',
       '3️⃣ Guardá tu código secreto por si se te olvida.',
     ].join('\n');
 

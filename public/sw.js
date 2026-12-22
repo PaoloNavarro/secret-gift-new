@@ -1,4 +1,4 @@
-const CACHE_NAME = 'secret-gift-v1';
+const CACHE_NAME = 'secret-gift-v2';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

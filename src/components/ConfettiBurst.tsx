@@ -15,7 +15,7 @@ interface ConfettiPiece {
   vRot: number;
 }
 
-const COLORS = ['#D9383A', '#15803D', '#D97706', '#2563EB', '#DB2777'];
+const COLORS = ['#C81E2B', '#166534', '#F59E0B', '#DC2626', '#15803D', '#FBBF24'];
 
 export const ConfettiBurst: React.FC<ConfettiBurstProps> = ({ burstKey }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);

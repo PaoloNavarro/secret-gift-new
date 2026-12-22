@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { buildBlindAudit, buildSecretDrawDocs, ensureParticipantsSeeded } from '@/lib/draw';
+import { buildBlindAudit, buildSecretDrawDocs } from '@/lib/draw';
 import { isAuthorizedAdmin, unauthorizedAdminResponse } from '@/lib/auth';
 import { getDb } from '@/lib/mongodb';
 import type { ParticipantDoc } from '@/lib/types';
@@ -50,8 +50,8 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     if (body.action === 'reshuffle') {
-      const current = await ensureParticipantsSeeded(db);
-      const nextVersion = (current[0]?.drawVersion || 1) + 1;
+      const latestDoc = await col.findOne({}, { projection: { drawVersion: 1 } });
+      const nextVersion = (latestDoc?.drawVersion || 0) + 1;
       const freshDocs = buildSecretDrawDocs(nextVersion);
       const auditCheck = buildBlindAudit(freshDocs);
       if (!auditCheck.isValid || !auditCheck.singleCyclePerfect) {

@@ -265,14 +265,16 @@ export const BlindAdminPanel: React.FC<BlindAdminPanelProps> = ({
                       )}
                       {audit.isValid
                         ? 'Sorteo 100% íntegro y blindado'
-                        : 'Hay un problema en el sorteo'}
+                        : !audit.constraintsSatisfied
+                          ? 'Reglas nuevas pendientes: tocá Re-sortear'
+                          : 'Hay un problema en el sorteo'}
                     </span>
                     <span className="rounded-md bg-white/80 px-2 py-0.5 text-[10px] font-bold text-[#57534E] border border-[#1C1917]/10">
                       Ronda #{audit.drawVersion}
                     </span>
                   </div>
 
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+                  <div className="mt-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-5">
                     <div className="rounded-xl bg-white p-2 border border-[#1C1917]/[0.06]">
                       <p className="text-[10px] text-[#78716C]">Dan regalo</p>
                       <p className="font-extrabold tabular-nums text-[#1C1917]">
@@ -292,6 +294,18 @@ export const BlindAdminPanel: React.FC<BlindAdminPanelProps> = ({
                       </p>
                     </div>
                     <div className="rounded-xl bg-white p-2 border border-[#1C1917]/[0.06]">
+                      <p className="text-[10px] text-[#78716C]">Conflictos</p>
+                      <p
+                        className={`font-extrabold tabular-nums ${
+                          audit.forbiddenViolationsCount === 0
+                            ? 'text-[#15803D]'
+                            : 'text-[#B91C1C]'
+                        }`}
+                      >
+                        {audit.forbiddenViolationsCount}
+                      </p>
+                    </div>
+                    <div className="col-span-2 rounded-xl bg-white p-2 border border-[#1C1917]/[0.06] sm:col-span-1">
                       <p className="text-[10px] text-[#78716C]">Abrieron ya</p>
                       <p className="font-extrabold tabular-nums text-[#D97706]">
                         {audit.claimedCount}/{audit.totalParticipants}
@@ -301,7 +315,7 @@ export const BlindAdminPanel: React.FC<BlindAdminPanelProps> = ({
 
                   <p className="mt-2.5 text-[11px] text-[#57534E]">
                     {audit.singleCyclePerfect
-                      ? `Anillo perfecto: ciclo único de ${audit.totalParticipants} personas (sin pares mutuos ni gente sin sorteo).`
+                      ? `Anillo perfecto de ${audit.totalParticipants} personas · Reglas de exclusión verificadas (0 conflictos).`
                       : `Ciclos detectados: ${audit.cycleLengths.join(', ')}.`}
                   </p>
                 </div>

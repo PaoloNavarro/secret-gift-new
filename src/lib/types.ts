@@ -7,6 +7,7 @@ export interface ParticipantDoc {
   claimed: boolean;
   claimedAt: string | null;
   drawVersion: number;
+  ruleVersion?: number;
   updatedAt: string;
 }
 
@@ -42,6 +43,8 @@ export interface AdminParticipantAudit {
 
 export interface BlindAuditSummary {
   isValid: boolean;
+  constraintsSatisfied: boolean;
+  forbiddenViolationsCount: number;
   totalParticipants: number;
   validReceiversCount: number;
   validGiversCount: number;
@@ -52,6 +55,7 @@ export interface BlindAuditSummary {
   claimedCount: number;
   pendingCount: number;
   drawVersion: number;
+  ruleVersion: number;
   participants: AdminParticipantAudit[];
 }
 
@@ -72,4 +76,19 @@ export const INITIAL_PLAYERS: { id: string; name: string }[] = [
   { id: 'angi', name: 'Angi' },
   { id: 'elias', name: 'Elias' },
   { id: 'jorge', name: 'Jorge' },
+];
+
+export const CURRENT_RULE_VERSION = 2;
+
+/**
+ * Relaciones prohibidas bidireccionales (ni A -> B ni B -> A):
+ * Jorge no puede tener relación (ni dar ni recibir) con:
+ * Paolo, Virginia, Pumbix, Maira ni Anderson Giovani.
+ */
+export const FORBIDDEN_PAIRS: [string, string][] = [
+  ['jorge', 'paolo'],
+  ['jorge', 'virginia'],
+  ['jorge', 'pumbix'],
+  ['jorge', 'maira'],
+  ['jorge', 'anderson-giovani'],
 ];
